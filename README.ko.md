@@ -2,7 +2,7 @@
 
 > [English README](README.md) is the maintained version. This Korean guide may lag behind it.
 
-**GPT Image 2.6 업데이트.** [정지 이미지 스킬](gpt-image-25/SKILL.md)에 GPT Image 2.6 프롬프트 가이드를 반영했습니다. Flare와 Sunburst는 OpenAI API에서 지정할 수 있습니다.
+**GPT Image 2.6 업데이트.** [정지 이미지 스킬](gpt-image-prompt/SKILL.md)에 GPT Image 2.6 프롬프트 가이드를 반영했습니다. Flare와 Sunburst는 OpenAI API에서 지정할 수 있습니다.
 
 영상 제작에 필요한 광고 레퍼런스 분석, 프리비즈, 모델별 영상 프롬프트, 보조 이미지 작업과 로컬 영상 메타데이터 정리를 제공하는 통합 스킬 모음입니다. Git clone 또는 ZIP으로 받은 파일만으로 지침을 사용할 수 있습니다. 실행 도구는 아래의 작업별 요구사항에 따라 별도로 준비합니다.
 
@@ -21,11 +21,11 @@
 | 영상 프롬프트 | [happywan-pe-en](happywan-pe-en/SKILL.md) | HappyWan(Wan 4.0) 공식 스킬. T2V·다중 참조·키프레임·그리드·화이트박스·오디오 구동·편집·연장·사이 채우기·리믹스 프롬프트 |
 | 영상 프롬프트 | [kling-4-prompting](kling-4-prompting/SKILL.md) | Kling 4.0·Flash 모드 선택, 참조·키프레임·대사·자막·기존 영상 편집 프롬프트와 문제 수정 |
 | 영상 프롬프트 | [veo3-prompt-writing](veo3-prompt-writing/SKILL.md) | Google Veo 3.1의 텍스트·이미지·첫/끝 프레임·피사체 참조·연장 프롬프트, 대사·음향·타임스탬프 연출과 문제 수정 |
-| **정지 이미지** | [gpt-image-25](gpt-image-25/SKILL.md) | ChatGPT 웹·Codex용 이미지 생성·편집 프롬프트와 GPT Image 2.6 API 설정. 제품 시트·배경·키프레임 준비 |
+| **정지 이미지** | [gpt-image-prompt](gpt-image-prompt/SKILL.md) | ChatGPT 웹·Codex용 이미지 생성·편집 프롬프트와 GPT Image 2.6 API 설정. 제품 시트·배경·키프레임 준비 |
 
 모든 스킬은 요청 언어와 관계없이 최종 프롬프트를 영어로 작성합니다. 단, 대사와 화면·이미지에 보일 문구는 영어로 번역하지 않고 실제로 들리거나 보일 언어(예: 한국어 대사는 한국어) 그대로 씁니다.
 
-`gpt-image-25`는 **동영상 생성 스킬이 아닙니다.** 영상 제작에 쓰일 이미지를 준비할 수 있지만, 이미지를 움직이는 영상으로 만드는 프롬프트는 해당 영상 모델의 스킬을 사용합니다.
+`gpt-image-prompt`는 **동영상 생성 스킬이 아닙니다.** 영상 제작에 쓰일 이미지를 준비할 수 있지만, 이미지를 움직이는 영상으로 만드는 프롬프트는 해당 영상 모델의 스킬을 사용합니다.
 
 ## 새 환경에서 시작하기
 
@@ -40,7 +40,7 @@
 $repo = 'C:/path/to/video-skill'
 $dest = Join-Path $HOME '.claude/skills'
 New-Item -ItemType Directory -Force $dest | Out-Null
-foreach ($s in 'ai-video-production','video-ad-analyzer','blender-previs-to-video','sd25-pe','h3-prompt-writing','happywan-pe-en','kling-4-prompting','veo3-prompt-writing','gpt-image-25','video-scrub') {
+foreach ($s in 'ai-video-production','video-ad-analyzer','blender-previs-to-video','sd25-pe','h3-prompt-writing','happywan-pe-en','kling-4-prompting','veo3-prompt-writing','gpt-image-prompt','video-scrub') {
   New-Item -ItemType Junction -Path (Join-Path $dest $s) -Target (Join-Path $repo $s)
 }
 ```
@@ -59,7 +59,7 @@ Codex 자동 발견을 사용하려면 10개 스킬 폴더를 프로젝트의 `.
 ├── happywan-pe-en/SKILL.md
 ├── kling-4-prompting/SKILL.md
 ├── veo3-prompt-writing/SKILL.md
-├── gpt-image-25/SKILL.md
+├── gpt-image-prompt/SKILL.md
 └── video-scrub/SKILL.md
 ```
 
@@ -74,7 +74,7 @@ Codex 자동 발견을 사용하려면 10개 스킬 폴더를 프로젝트의 `.
 | 라우팅·모델별 텍스트 프롬프트 | Markdown을 읽는 AI | 생성 SDK·API 키·Python 불필요. 참조 미디어 해석은 호스트의 관찰 기능 필요 |
 | 영상 직접 관찰 | 호스트의 영상·이미지·음성 관찰 기능 | 접근 가능한 원본을 제공. 음성 확인이 안 되면 시각 분석을 진행하고 음향은 미확인으로 기록 |
 | 프레임·컨택트시트·오디오 추출 | Python 3.11+, PATH의 `ffmpeg`·`ffprobe`, 라벨용 폰트 | [로컬 관찰 절차](video-ad-analyzer/references/local-observation.md). 폰트 자동 탐색 실패 시 `--font` 지정 |
-| 분석 JSON·이미지 설정 검사 | Python 3.11+ 표준 라이브러리 | `video-ad-analyzer/scripts/check_analysis.py`, `gpt-image-25/scripts/check_settings.py`의 `--help` 확인 |
+| 분석 JSON·이미지 설정 검사 | Python 3.11+ 표준 라이브러리 | `video-ad-analyzer/scripts/check_analysis.py`, `gpt-image-prompt/scripts/check_settings.py`의 `--help` 확인 |
 | 로컬 영상 메타데이터 정리·검증 | Node.js 18+, PATH의 FFmpeg·ffprobe | `video-scrub`만 독립 사용 가능. npm 패키지·Python·API 키 불필요. [코덱·HDR·자막 및 검증 한계](video-scrub/references/limitations.md) 확인 |
 | 로컬 음성 전사·정렬(선택) | 별도 Python 3.11·WhisperX·모델 캐시, FFmpeg/ffprobe | [전사 환경 구성](video-ad-analyzer/references/speech-transcription.md). 제공 설치 스크립트는 Windows/NVIDIA 기준이며 `uv` 필요 |
 | Blender 프리비즈 제작·렌더(선택) | Blender와 해당 환경에서 사용할 실행·제어 수단 | 현재 환경에서 실행 파일/연결을 확인. 영상 인코딩·확인 도구는 요청한 출력에 맞춰 준비 |
