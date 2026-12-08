@@ -18,7 +18,7 @@
 | 프리비즈·결과 분석 | [blender-previs-to-video](blender-previs-to-video/SKILL.md) | 원본 구도·동작 분석, Blender 기본 도형 제작, 접촉·회전 검토, 생성 결과 비교 |
 | 영상 프롬프트 | [sd25-pe](sd25-pe/SKILL.md) | Seedance 2.5의 장면·참조·프리비즈·편집·연장 프롬프트 |
 | 영상 프롬프트 | [h3-prompt-writing](h3-prompt-writing/SKILL.md) | MiniMax H3의 텍스트·키프레임·전체 참조 모드와 전용 필드·태그 |
-| 영상 프롬프트 | [wan3-prompt-writing](wan3-prompt-writing/SKILL.md) | Wan 3.0의 T2V·I2V·참조·오디오·멀티샷 프롬프트 |
+| 영상 프롬프트 | [happywan-pe-en](happywan-pe-en/SKILL.md) | HappyWan(Wan 4.0) 공식 스킬. T2V·다중 참조·키프레임·그리드·화이트박스·오디오 구동·편집·연장·사이 채우기·리믹스 프롬프트 |
 | 영상 프롬프트 | [kling-4-prompting](kling-4-prompting/SKILL.md) | Kling 4.0·Flash 모드 선택, 참조·키프레임·대사·자막·기존 영상 편집 프롬프트와 문제 수정 |
 | 영상 프롬프트 | [veo3-prompt-writing](veo3-prompt-writing/SKILL.md) | Google Veo 3.1의 텍스트·이미지·첫/끝 프레임·피사체 참조·연장 프롬프트, 대사·음향·타임스탬프 연출과 문제 수정 |
 | **정지 이미지** | [gpt-image-25](gpt-image-25/SKILL.md) | ChatGPT 웹·Codex용 이미지 생성·편집 프롬프트와 GPT Image 2.6 API 설정. 제품 시트·배경·키프레임 준비 |
@@ -40,7 +40,7 @@
 $repo = 'C:/path/to/video-skill'
 $dest = Join-Path $HOME '.claude/skills'
 New-Item -ItemType Directory -Force $dest | Out-Null
-foreach ($s in 'ai-video-production','video-ad-analyzer','blender-previs-to-video','sd25-pe','h3-prompt-writing','wan3-prompt-writing','kling-4-prompting','veo3-prompt-writing','gpt-image-25','video-scrub') {
+foreach ($s in 'ai-video-production','video-ad-analyzer','blender-previs-to-video','sd25-pe','h3-prompt-writing','happywan-pe-en','kling-4-prompting','veo3-prompt-writing','gpt-image-25','video-scrub') {
   New-Item -ItemType Junction -Path (Join-Path $dest $s) -Target (Join-Path $repo $s)
 }
 ```
@@ -56,7 +56,7 @@ Codex 자동 발견을 사용하려면 10개 스킬 폴더를 프로젝트의 `.
 ├── blender-previs-to-video/SKILL.md
 ├── sd25-pe/SKILL.md
 ├── h3-prompt-writing/SKILL.md
-├── wan3-prompt-writing/SKILL.md
+├── happywan-pe-en/SKILL.md
 ├── kling-4-prompting/SKILL.md
 ├── veo3-prompt-writing/SKILL.md
 ├── gpt-image-25/SKILL.md
@@ -114,7 +114,9 @@ python video-ad-analyzer/scripts/transcribe_video.py --help
 
 다섯 영상 모델 스킬은 프롬프트를 작성하며 생성 서비스나 API를 직접 운영하지 않습니다. 실제 생성·업로드는 사용자의 해당 요청과 이용 가능한 실행 도구에 따릅니다. 이미지 스킬 역시 프롬프트만 요청한 경우 이미지를 생성하지 않습니다.
 
-각 모델 스킬의 `references/sources.md`는 참고 자료와 자체 작성 지침을 구분합니다. 공급사의 공식 배포판이나 생성 품질 보증을 의미하지 않습니다. 이 저장소는 [Apache License 2.0](LICENSE)을 따르며, `references/sources.md`에 인용된 공급사 가이드와 외부 자료는 각자의 조건을 따릅니다.
+각 모델 스킬의 `references/sources.md`는 참고 자료와 자체 작성 지침을 구분합니다. 알리바바의 공식 HappyWan 스킬인 `happywan-pe-en`을 제외하면 공급사의 공식 배포판이 아니며, 어느 스킬도 생성 품질을 보증하지 않습니다. 이 저장소는 `happywan-pe-en/SKILL.md`를 제외하고 [Apache License 2.0](LICENSE)을 따르며, `references/sources.md`에 인용된 공급사 가이드와 외부 자료는 각자의 조건을 따릅니다.
+
+`happywan-pe-en`은 [happywan.cn](https://www.happywan.cn/)에 공개된 알리바바(Alibaba)의 공식 HappyWan 프롬프트 스킬을 수정 없이 포함한 것입니다. 이 저장소의 Apache-2.0 라이선스가 적용되지 않으며, 권리는 알리바바에 있고 HappyWan 이용 조건을 따릅니다. 자세한 내용은 [NOTICE](happywan-pe-en/NOTICE)를 참고합니다.
 
 `kling-4-prompting`은 [aedev-tools/kling-4-prompting-skill](https://github.com/aedev-tools/kling-4-prompting-skill)을 바탕으로 하며 이 저장소에서는 Apache-2.0으로 배포합니다. 독립 배포를 위해 스킬 폴더에 라이선스 사본을 두고, 원본의 MIT 저작권·허가 고지는 [NOTICE](kling-4-prompting/NOTICE)에 보존합니다. [출처 문서](kling-4-prompting/references/sources.md)에 원본 리비전과 변경 범위를 기록했으며, 독립 사용 시에도 라이선스·고지와 보조 파일을 함께 유지합니다.
 
