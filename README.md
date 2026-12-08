@@ -6,7 +6,7 @@
 
 A library of agent skills for AI video production. It covers ad reference analysis, Blender previs, prompt writing for several video models, supporting still-image work, and local video metadata cleanup. The skills are plain Markdown instructions plus a few helper scripts. They work with Claude Code, Codex and other agents that can read files.
 
-The prompt skills **write prompts and plans; they do not call any generation API**. You submit prompts to Seedance, MiniMax, Wan, Kling, Veo or GPT Image yourself, or through a separate tool you choose. `video-scrub` processes existing local media with FFmpeg and verifies known metadata residues.
+The prompt skills **write prompts and plans; they do not call any generation API**. You submit prompts to Seedance, MiniMax, HappyWan, Kling, Veo or GPT Image yourself, or through a separate tool you choose. `video-scrub` processes existing local media with FFmpeg and verifies known metadata residues.
 
 ## For AI agents reading this repository
 
@@ -25,7 +25,7 @@ The prompt skills **write prompts and plans; they do not call any generation API
 | [blender-previs-to-video](blender-previs-to-video/SKILL.md) | Blender primitive previs, reference clip, comparison notes | Controlling camera, motion, contact and timing with a previs reference, then diagnosing generated results | English |
 | [sd25-pe](sd25-pe/SKILL.md) | **Video** prompt: Seedance 2.5 | Scene, reference, keyframe, blockout, edit and extension prompts | English |
 | [h3-prompt-writing](h3-prompt-writing/SKILL.md) | **Video** prompt: MiniMax H3 | Text, first/last frame and full image/video/audio reference prompts with H3 fields and tags | English |
-| [wan3-prompt-writing](wan3-prompt-writing/SKILL.md) | **Video** prompt: Wan 3.0 | Text-to-video, image-to-video, reference, sound and multi-shot prompts | English |
+| [happywan-pe-en](happywan-pe-en/SKILL.md) | **Video** prompt: HappyWan (Wan 4.0) | Official HappyWan skill: text-to-video, multiple references, keyframes, grids, whitebox, audio-driven, edit, extension, gap-fill and remix prompts | English |
 | [kling-4-prompting](kling-4-prompting/SKILL.md) | **Video** prompt: Kling 4.0 / Flash | Scene and reference prompts, mode selection, keyframes, dialogue, subtitles, footage edits and prompt troubleshooting | English |
 | [veo3-prompt-writing](veo3-prompt-writing/SKILL.md) | **Video** prompt: Google Veo 3.1 | Text/image prompts, first/last frames, subject references, extension, dialogue, sound, timed shots and prompt troubleshooting | English |
 | [gpt-image-25](gpt-image-25/SKILL.md) | **Still image** prompts for ChatGPT web and Codex, plus GPT Image 2.6 API settings | Product sheets, backgrounds, keyframes, reference compositing and edits | Mostly Korean |
@@ -36,7 +36,7 @@ Agents can apply skills whose instructions are written in Korean to requests in 
 
 1. **Analyze** a reference ad with `video-ad-analyzer`, or **block out** camera and motion with `blender-previs-to-video`.
 2. **Prepare still assets** (product sheets, backgrounds, keyframes) with `gpt-image-25` when the video model needs appearance references.
-3. **Write the video prompt** with the chosen model's skill: `sd25-pe`, `h3-prompt-writing`, `wan3-prompt-writing`, `kling-4-prompting` or `veo3-prompt-writing`.
+3. **Write the video prompt** with the chosen model's skill: `sd25-pe`, `h3-prompt-writing`, `happywan-pe-en`, `kling-4-prompting` or `veo3-prompt-writing`.
 4. **Submit** the prompt and references yourself.
 5. **Review** the result against the previs or reference with `blender-previs-to-video`, then fix the previs, asset or prompt that caused the problem.
 6. **Clean metadata**, when requested, with `video-scrub` before sharing an existing local video. It can also be used alone; passing checks do not guarantee complete anonymity or watermark removal.
@@ -68,7 +68,7 @@ Windows (PowerShell, junctions):
 $repo = 'C:/path/to/video-skill'
 $dest = Join-Path $HOME '.claude/skills'
 New-Item -ItemType Directory -Force $dest | Out-Null
-foreach ($s in 'ai-video-production','video-ad-analyzer','blender-previs-to-video','sd25-pe','h3-prompt-writing','wan3-prompt-writing','kling-4-prompting','veo3-prompt-writing','gpt-image-25','video-scrub') {
+foreach ($s in 'ai-video-production','video-ad-analyzer','blender-previs-to-video','sd25-pe','h3-prompt-writing','happywan-pe-en','kling-4-prompting','veo3-prompt-writing','gpt-image-25','video-scrub') {
   New-Item -ItemType Junction -Path (Join-Path $dest $s) -Target (Join-Path $repo $s)
 }
 ```
@@ -79,7 +79,7 @@ macOS / Linux (symlinks):
 repo=/path/to/video-skill
 dest="$HOME/.claude/skills"
 mkdir -p "$dest"
-for s in ai-video-production video-ad-analyzer blender-previs-to-video sd25-pe h3-prompt-writing wan3-prompt-writing kling-4-prompting veo3-prompt-writing gpt-image-25 video-scrub; do
+for s in ai-video-production video-ad-analyzer blender-previs-to-video sd25-pe h3-prompt-writing happywan-pe-en kling-4-prompting veo3-prompt-writing gpt-image-25 video-scrub; do
   ln -s "$repo/$s" "$dest/$s"
 done
 ```
@@ -88,7 +88,7 @@ done
 
 **Other hosts:** follow the host's skill registration method, or give the agent the path to the relevant `SKILL.md`.
 
-You can install a subset. The router alone does not include the other skills' capabilities. For ad analysis, install `video-ad-analyzer`; to get final Seedance prompts as well, also install `sd25-pe`. For Kling or Veo prompt writing, `kling-4-prompting` or `veo3-prompt-writing` can each be used alone; keep the selected skill's license, notices and supporting files. For metadata cleanup, `video-scrub` alone is sufficient; keep its license and supporting files.
+You can install a subset. The router alone does not include the other skills' capabilities. For ad analysis, install `video-ad-analyzer`; to get final Seedance prompts as well, also install `sd25-pe`. For Kling, Veo or HappyWan prompt writing, `kling-4-prompting`, `veo3-prompt-writing` or `happywan-pe-en` can each be used alone; keep the selected skill's license, notices and supporting files. For metadata cleanup, `video-scrub` alone is sufficient; keep its license and supporting files.
 
 ## Requirements by task
 
@@ -140,11 +140,13 @@ Not included: generation SDKs, API keys, model weights, Python environments and 
 
 ## Sources and disclaimer
 
-Each model skill's `references/sources.md` separates vendor material from this library's own writing conventions. These skills are not official vendor distributions and do not guarantee generation quality. Model capabilities and limits change, so verify them against current vendor documentation before relying on a hard limit.
+Each model skill's `references/sources.md` separates vendor material from this library's own writing conventions. Apart from `happywan-pe-en`, which is Alibaba's official HappyWan skill, these skills are not official vendor distributions. None of them guarantees generation quality. Model capabilities and limits change, so verify them against current vendor documentation before relying on a hard limit.
 
 ## License
 
-Licensed under the [Apache License 2.0](LICENSE). Vendor guides and third-party material cited in `references/sources.md` remain under their own terms.
+Licensed under the [Apache License 2.0](LICENSE), except for `happywan-pe-en/SKILL.md`. Vendor guides and third-party material cited in `references/sources.md` remain under their own terms.
+
+`happywan-pe-en` is Alibaba's official HappyWan prompt-engineering skill, published at [happywan.cn](https://www.happywan.cn/) and included unmodified. It is not covered by this repository's Apache-2.0 license; rights remain with Alibaba, and its use is subject to HappyWan's terms. See its [NOTICE](happywan-pe-en/NOTICE).
 
 `kling-4-prompting` is adapted from [aedev-tools/kling-4-prompting-skill](https://github.com/aedev-tools/kling-4-prompting-skill). It is distributed here under Apache-2.0, with a license copy in the skill folder for independent distribution; the upstream MIT copyright and permission notice is retained in its [NOTICE](kling-4-prompting/NOTICE). [Source notes](kling-4-prompting/references/sources.md) record the pinned revision and adaptations.
 

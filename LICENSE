@@ -200,3 +200,14 @@
    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
    See the License for the specific language governing permissions and
    limitations under the License.
+
+--------------------------------------------------------------------------------
+
+THIRD-PARTY MATERIAL NOT COVERED BY THIS LICENSE
+
+happywan-pe-en/SKILL.md is Alibaba's official HappyWan prompt-engineering
+skill (English edition), published at
+https://www.happywan.cn/.well-known/agent-skills/happywan-pe-en/SKILL.md
+and included in this repository unmodified. It is not licensed under the
+Apache License 2.0 above. All rights in it remain with Alibaba, and its use is
+subject to HappyWan's terms. See happywan-pe-en/NOTICE.
