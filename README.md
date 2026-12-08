@@ -2,7 +2,7 @@
 
 [한국어](README.ko.md)
 
-**GPT Image 2.6 update.** The [still-image skill](gpt-image-25/SKILL.md) follows the GPT Image 2.6 prompting guide. Flare and Sunburst are selectable through the OpenAI API.
+**GPT Image 2.6 update.** The [still-image skill](gpt-image-prompt/SKILL.md) follows the GPT Image 2.6 prompting guide. Flare and Sunburst are selectable through the OpenAI API.
 
 A library of agent skills for AI video production. It covers ad reference analysis, Blender previs, prompt writing for several video models, supporting still-image work, and local video metadata cleanup. The skills are plain Markdown instructions plus a few helper scripts. They work with Claude Code, Codex and other agents that can read files.
 
@@ -28,14 +28,14 @@ The prompt skills **write prompts and plans; they do not call any generation API
 | [happywan-pe-en](happywan-pe-en/SKILL.md) | **Video** prompt: HappyWan (Wan 4.0) | Official HappyWan skill: text-to-video, multiple references, keyframes, grids, whitebox, audio-driven, edit, extension, gap-fill and remix prompts | English |
 | [kling-4-prompting](kling-4-prompting/SKILL.md) | **Video** prompt: Kling 4.0 / Flash | Scene and reference prompts, mode selection, keyframes, dialogue, subtitles, footage edits and prompt troubleshooting | English |
 | [veo3-prompt-writing](veo3-prompt-writing/SKILL.md) | **Video** prompt: Google Veo 3.1 | Text/image prompts, first/last frames, subject references, extension, dialogue, sound, timed shots and prompt troubleshooting | English |
-| [gpt-image-25](gpt-image-25/SKILL.md) | **Still image** prompts for ChatGPT web and Codex, plus GPT Image 2.6 API settings | Product sheets, backgrounds, keyframes, reference compositing and edits | Mostly Korean |
+| [gpt-image-prompt](gpt-image-prompt/SKILL.md) | **Still image** prompts for ChatGPT web and Codex, plus GPT Image 2.6 API settings | Product sheets, backgrounds, keyframes, reference compositing and edits | Mostly Korean |
 
 Agents can apply skills whose instructions are written in Korean to requests in any language. Every skill writes its final copyable prompts in English, whatever the request language; spoken dialogue and on-screen or rendered text stay in the language they must be heard or seen in.
 
 ### How the skills fit together
 
 1. **Analyze** a reference ad with `video-ad-analyzer`, or **block out** camera and motion with `blender-previs-to-video`.
-2. **Prepare still assets** (product sheets, backgrounds, keyframes) with `gpt-image-25` when the video model needs appearance references.
+2. **Prepare still assets** (product sheets, backgrounds, keyframes) with `gpt-image-prompt` when the video model needs appearance references.
 3. **Write the video prompt** with the chosen model's skill: `sd25-pe`, `h3-prompt-writing`, `happywan-pe-en`, `kling-4-prompting` or `veo3-prompt-writing`.
 4. **Submit** the prompt and references yourself.
 5. **Review** the result against the previs or reference with `blender-previs-to-video`, then fix the previs, asset or prompt that caused the problem.
@@ -68,7 +68,7 @@ Windows (PowerShell, junctions):
 $repo = 'C:/path/to/video-skill'
 $dest = Join-Path $HOME '.claude/skills'
 New-Item -ItemType Directory -Force $dest | Out-Null
-foreach ($s in 'ai-video-production','video-ad-analyzer','blender-previs-to-video','sd25-pe','h3-prompt-writing','happywan-pe-en','kling-4-prompting','veo3-prompt-writing','gpt-image-25','video-scrub') {
+foreach ($s in 'ai-video-production','video-ad-analyzer','blender-previs-to-video','sd25-pe','h3-prompt-writing','happywan-pe-en','kling-4-prompting','veo3-prompt-writing','gpt-image-prompt','video-scrub') {
   New-Item -ItemType Junction -Path (Join-Path $dest $s) -Target (Join-Path $repo $s)
 }
 ```
@@ -79,7 +79,7 @@ macOS / Linux (symlinks):
 repo=/path/to/video-skill
 dest="$HOME/.claude/skills"
 mkdir -p "$dest"
-for s in ai-video-production video-ad-analyzer blender-previs-to-video sd25-pe h3-prompt-writing happywan-pe-en kling-4-prompting veo3-prompt-writing gpt-image-25 video-scrub; do
+for s in ai-video-production video-ad-analyzer blender-previs-to-video sd25-pe h3-prompt-writing happywan-pe-en kling-4-prompting veo3-prompt-writing gpt-image-prompt video-scrub; do
   ln -s "$repo/$s" "$dest/$s"
 done
 ```

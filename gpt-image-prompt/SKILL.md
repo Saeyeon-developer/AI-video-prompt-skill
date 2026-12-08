@@ -1,5 +1,5 @@
 ---
-name: gpt-image-25
+name: gpt-image-prompt
 description: ChatGPT 웹·Codex와 GPT Image 2.6 API에서 사용할 정지 이미지 생성·편집 프롬프트를 작성한다. 제품 시트, 배경, 키프레임, 이미지 합성, 부분 수정, 이미지 속 문구에 사용한다. API 작업에는 요청 설정도 안내한다. 실제 생성·편집은 요청받았을 때 실행한다.
 license: Apache-2.0
 ---
