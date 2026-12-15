@@ -26,7 +26,7 @@ The prompt skills **write prompts and plans; they do not call any generation API
 | [sd25-pe](sd25-pe/SKILL.md) | **Video** prompt: Seedance 2.5 | Scene, reference, keyframe, blockout, edit and extension prompts | English |
 | [h3-prompt-writing](h3-prompt-writing/SKILL.md) | **Video** prompt: MiniMax H3 | Text, first/last frame and full image/video/audio reference prompts with H3 fields and tags | English |
 | [happywan-pe-en](happywan-pe-en/SKILL.md) | **Video** prompt: HappyWan (Wan 4.0) | Official HappyWan skill: text-to-video, multiple references, keyframes, grids, whitebox, audio-driven, edit, extension, gap-fill and remix prompts | English |
-| [kling-4-prompting](kling-4-prompting/SKILL.md) | **Video** prompt: Kling 4.0 / Flash | Scene and reference prompts, mode selection, keyframes, dialogue, subtitles, footage edits and prompt troubleshooting | English |
+| [kling-4-prompting](kling-4-prompting/SKILL.md) | **Video** prompt: Kling 4.5 Preview / 4.0 / 4.0 Flash | Text and first/last-frame prompts, model selection, references, keyframes, dialogue, subtitles, footage edits and troubleshooting | English |
 | [veo3-prompt-writing](veo3-prompt-writing/SKILL.md) | **Video** prompt: Google Veo 3.1 | Text/image prompts, first/last frames, subject references, extension, dialogue, sound, timed shots and prompt troubleshooting | English |
 | [gpt-image-prompt](gpt-image-prompt/SKILL.md) | **Still image** prompts for ChatGPT web and Codex, plus GPT Image 2.6 API settings | Product sheets, backgrounds, keyframes, reference compositing and edits | Mostly Korean |
 

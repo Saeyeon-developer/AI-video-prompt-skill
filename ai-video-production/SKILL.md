@@ -1,6 +1,6 @@
 ---
 name: ai-video-production
-description: Route AI video production work to the right skill for ad analysis and dialogue-led recreation, Blender previs, Seedance 2.5, MiniMax H3, HappyWan (Wan 4.0), Kling 4.0, Google Veo 3.1, GPT Image stills, or local video metadata cleanup. Use for multi-stage production, reference planning, or choosing among these skills. Go directly to the named skill for a simple specific request.
+description: Route AI video production work to the right skill for ad analysis and dialogue-led recreation, Blender previs, Seedance 2.5, MiniMax H3, HappyWan (Wan 4.0), Kling 4.5 Preview, Kling 4.0 and 4.0 Flash, Google Veo 3.1, GPT Image stills, or local video metadata cleanup. Use for multi-stage production, reference planning, or choosing among these skills. Go directly to the named skill for a simple specific request.
 license: Apache-2.0
 ---
 

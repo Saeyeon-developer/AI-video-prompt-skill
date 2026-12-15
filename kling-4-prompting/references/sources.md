@@ -9,7 +9,16 @@
 
 Inherited practices include concise treatment of simple requests, preservation of creative intent and exact dialogue, specific roles for each asset, targeted edit scope, shot continuity and timing checks, focused revisions after failures, and a copyable prompt as the primary output.
 
-## Official source
+## Official Kling plugin
+
+Kling AI's [video skill](https://github.com/klingai-tech/claude-plugin/blob/876af8f86a7c5e7d481f29fa7b7d6cff733c8917/skills/kling-ai-generate-video/SKILL.md) at revision `876af8f86a7c5e7d481f29fa7b7d6cff733c8917` documents **Kling 4.5 Preview**, 4.0 and 4.0 Flash. The following references from the same revision inform this writer.
+
+- [Model routing](https://github.com/klingai-tech/claude-plugin/blob/876af8f86a7c5e7d481f29fa7b7d6cff733c8917/skills/kling-ai-generate-video/references/model-routing.md) and [model parameters](https://github.com/klingai-tech/claude-plugin/blob/876af8f86a7c5e7d481f29fa7b7d6cff733c8917/skills/kling-ai/references/model-parameters.md) cover variant choice, frame roles, duration, output settings, membership, draft upgrades and edit eligibility.
+- [Motion and shots](https://github.com/klingai-tech/claude-plugin/blob/876af8f86a7c5e7d481f29fa7b7d6cff733c8917/skills/kling-ai-generate-video/references/motion-and-shots.md) and [scene patterns](https://github.com/klingai-tech/claude-plugin/blob/876af8f86a7c5e7d481f29fa7b7d6cff733c8917/skills/kling-ai-generate-video/references/scene-patterns.md) inform focused revisions, camera direction, hand contact, shot continuity and product demonstrations.
+
+This writer uses the plugin's guidance for planning only. It neither requires the plugin nor performs account, upload, billing or generation operations. Keep the plugin and web guide distinct. For example, the plugin documents Flash opening images and a 3-second minimum where the earlier web FAQ gives only partial limits. The web guide's 4K option and image labels do not establish plugin support.
+
+## Official Kling 4.0 web guide
 
 [Kling 4.0 User Guide](https://kling.ai/quickstart/kling-4-model-user-guide). The page was dated 2026-10-26 when last checked on 2026-10-28. The capability summaries below describe the documented launch specifications, subject to the actual product interface; embedded examples are not generation-test evidence.
 
@@ -42,4 +51,4 @@ This derivative adds explicit input-limit tables and over-limit examples, verifi
 
 All skill instructions and references are written in English, and the final copyable video prompt uses English direction regardless of the conversation language. Exact dialogue, subtitles, signs, labels, names, and other intentional visual copy retain their requested content language. Explanations outside the prompt may follow the conversation language. The English-output convention is a library convention, not a claim that Kling only accepts English or that English is proven superior.
 
-Do not infer support for other Kling models or third-party providers from this 4.0/Flash guide. For questions about current availability, check the relevant official section and actual interface/provider documentation, distinguish dates, and disclose when only the last-checked specification is available.
+Apply each specification only to its documented model and interface. For questions about current availability, check the relevant official section and actual interface/provider documentation, distinguish dates, and disclose when only the pinned specification is available.

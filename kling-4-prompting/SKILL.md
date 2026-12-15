@@ -1,33 +1,39 @@
 ---
 name: kling-4-prompting
-description: Write, revise, or troubleshoot English Kling AI video prompts from scene ideas, images, video references, storyboards, and keyframes. Use for Kling 4.0 and Flash mode selection, reference roles, timed direction, dialogue, subtitles, and footage-editing prompts. Prompt authoring does not itself generate videos or execute APIs.
+description: Write, revise, or troubleshoot English video prompts and storyboards for Kling 4.5 Preview, Kling 4.0 and 4.0 Flash. Choose a model for text, first and last frames, references, keyframes or footage edits. Covers shot timing, dialogue and subtitles. No generation or API calls.
 license: Apache-2.0
 metadata:
   author: "Adapted from aedev-tools / Michael Nahmias"
-  version: "1.1.3"
+  version: "1.2.0"
 ---
 
 # Kling AI Video Prompting
 
-Turn the user's creative intent into ready-to-paste English video direction. Retain the upstream skill's concise drafting, reference-role separation, and continuity checks, supplemented by the official Kling 4.0 guide. See [sources and version boundaries](references/sources.md).
+Turn the user's creative intent into ready-to-paste English video direction. Do not query accounts, upload files or submit jobs. Include settings advice only when requested or needed to explain a constraint. See [sources and version boundaries](references/sources.md).
 
 ## Understand the brief and select a mode
 
 Preserve supplied subjects, action order, exact dialogue, content language, duration, framing, and deliberate visual choices. Keep simple scenes simple. Ask only about ambiguities that materially change the result, such as which person to replace or which image is the endpoint. Infer ordinary creative choices and state material assumptions outside the prompt.
 
-For an unspecified Kling model, use this skill's 4.0 scope and briefly disclose the assumption when relevant. Do not silently replace a requested 3.x, O1, or third-party model with 4.0. Check that model's official documentation separately. Drafting a prompt does not require a questionnaire about every interface setting.
+Honor the named version. Interpret “Kling 4.5” as **Kling 4.5 Preview**. Check other versions or providers against their own documentation. When only “Kling” is specified, choose by the roles the model must receive. A video analyzed to write a text brief needs no video input unless the user wants it bound as a reference or edited directly.
 
-- **Omni Reference:** generation from ideas, combined character/product/scene/action/camera/voice references, and targeted edits to existing footage.
-- **Keyframes:** images defining required visual states at the beginning, end, or intermediate timeline positions. This entry accepts keyframe images, without additional reference-asset uploads.
-- **4.0 Flash:** consider for rapid exploration, but do not apply the full model's duration, resolution, or keyframe features to it.
+| Required inputs or intent | Choose when the version is open |
+| --- | --- |
+| Text alone, a fixed opening image, or a fixed opening and ending pair | **4.5 Preview** where available. Of these variants, only 4.5 supports a single clip lasting 31–45 seconds. |
+| Identity, product or style references, multiple independent images, video or voice references, Elements, or edits to footage | **4.0 Omni Reference**, subject to its input limits. |
+| An ending image alone or intermediate image states | **4.0 Keyframes**. Keep timeline images separate from Omni reference uploads. |
+| HDR | **4.0** only where the selected mode and resolution explicitly support HDR. |
+| Speed or cost is the priority | **4.0 Flash** only if the inputs fit, at 720p for 3–20 seconds. For an explicit 4.5 draft see [capabilities](references/capabilities.md). |
 
-The guide says Omni also offers keyframe-to-video, but it documents the first-, last-, and middle-frame prompt formats under the Keyframes entry, and describes only that entry as giving pixel-level keyframe consistency. The two entries cannot be combined in one generation task; do not mix their controls.
+**4.5 Preview** accepts text or a first frame with an optional last frame. Never repurpose a likeness, style sheet or lone ending as the opening. It has no intermediate image slots, Omni references, voice or video inputs, Elements, footage editing or HDR. Dialogue and sound direction in text are distinct from uploaded audio. Use natural descriptions of the opening and ending in the prompt. Keep frame assignments outside it.
+
+For a compatible 4.5 brief, draft without checking membership. If timing or settings are needed and unspecified, the eligible member defaults are 30 seconds and 1080p. Do not pad a simple prompt or infer a five-second duration. If access is known to be unavailable and the version is open, name a compatible 4.0 variant when one fits. When requirements conflict, explain the tradeoff and offer feasible choices before changing a named version, dropping inputs, shortening or splitting the video.
 
 ## Read only the relevant references
 
-- Multiple assets, multi-view character or product sheets, recreation, or footage edits: [references and editing](references/references-and-editing.md).
+- Omni references, multi-view character or product sheets, recreation, or footage edits: [references and editing](references/references-and-editing.md).
 - Multiple shots, first/last/middle images, or loops: [shots and keyframes](references/shots-and-keyframes.md).
-- Duration, mode, file, or asset limits: [capabilities and input limits](references/capabilities.md).
+- Duration, output settings, access issues, draft upgrades or input limits: [capabilities and input limits](references/capabilities.md).
 - Illustrations or a failed prompt: the relevant section of [examples and revisions](references/examples.md).
 - Current availability or conflicting documentation: [sources and version boundaries](references/sources.md).
 
@@ -37,13 +43,13 @@ Do not load every reference for an ordinary single-shot request.
 
 Write all prompt headings, asset-role descriptions, scene direction, action, camera, lighting, timing, audio instructions, and preservation requirements in English, even when the conversation or brief is in Korean or another language. Translate the user's intended direction faithfully rather than copying non-English instructions into the final prompt.
 
-Begin with the subject, location, visible action, and emotional progression. Add framing, camera behavior, lighting, materials, and sound only where they affect the result. Replace abstract terms such as "premium" or "cinematic" with visible qualities such as side backlighting, a blurred background, and a fine matte surface. Avoid arbitrary lens measurements and decorative adjective lists.
+Keep an already suitable English prompt intact unless a rewrite is requested. For a revision, change only what the brief or a concrete conflict requires. For new work, establish the opening composition, follow the action through its visible result, then add camera movement, physical effects, lighting and sound where useful. Give a short shot one primary camera move. Translate qualities like "premium" into visible details such as soft side lighting on a matte surface. Omit unsolicited narration, captions, claims and prices.
 
 When animating a supplied photo, focus on movement and preservation rather than reinventing its appearance. Distinguish a subject turning in front of a fixed camera from a camera orbiting the subject. Keep continuous takes, cuts, camera movement, and subject movement unambiguous.
 
 For complex requests, use the following progression without empty sections or unnecessary headings:
 
-1. **Asset roles:** the contribution and preserved attributes of each actual upload ID.
+1. **Asset roles:** in Omni, the contribution and preserved attributes of each confirmed upload ID.
 2. **Scene:** subject, space, style, light, and composition.
 3. **Progression:** ordered actions; timing, camera, transitions, and final state when useful.
 4. **Audio and on-screen text:** dialogue, ambience, sound effects, music, and any requested subtitles or signage.
@@ -52,17 +58,17 @@ Describe the desired state positively before adding exclusions. If subtitles or 
 
 ### Dialogue, sound, and exact text
 
-English direction does not mean translating the video's intended speech or visible text into English. Preserve user-specified dialogue, subtitles, signs, product labels, names, and exact copy in their requested language and spelling unless the user requests translation. Place exact dialogue and text in quotation marks, and describe the speaker, language, placement, and behavior in English. For example: The woman says softly in Korean, "아직 기억해?"
+Keep speech, lyrics and visible text in their intended language, including newly written lines. Preserve supplied wording and spelling verbatim unless the user requests a change. Quote the lines and describe the speaker, language, placement and behavior in English. For example, the woman says softly in Korean, "아직 기억해?"
 
 Tie each line to its speaker. Add voice tone, pace, emotion, or accent where useful, and allow time for pauses and reactions. If the script cannot fit the duration, explain the conflict and offer a longer clip or a shortened script without silently rewriting the supplied words.
 
 Distinguish ambience, sound effects, music, and complete silence. No dialogue is not the same as silence. Voice profiles reference a speaker's voice; do not describe them as background-music or sound-effect uploads.
 
-For requested subtitles, specify exact text, language, placement, size or readability, display intervals, and speech synchronization. For signs or labels, specify the object, attachment position, spelling, and duration. Text-generation support is not a guarantee of correct spelling or frame-accurate timing.
+For verbatim dialogue captions, keep speech in the audio direction and suggest a clean picture with a separate timed subtitle track. If the user wants subtitles rendered in the video, specify exact text, placement, readability and speech timing. Show a requested short title once. For signs or labels, specify the object, attachment position, spelling and duration. Check spelling and timing in the result.
 
 ## Check before returning
 
-- Is all direction in the final prompt English, with non-English text limited to intentional dialogue, exact on-screen copy, or supplied identifiers?
+- Is all direction in the final prompt English, with non-English text limited to intentional speech, lyrics, on-screen copy or supplied identifiers?
 - Can the actions and dialogue fit the requested duration, and do timed intervals cover it?
 - Do simultaneous camera instructions or preservation and replacement requirements conflict?
 - Does every @ID correspond to supplied media and the actual upload order?

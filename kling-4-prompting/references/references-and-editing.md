@@ -1,6 +1,6 @@
-# References and Editing
+# Kling 4.0 Omni References and Editing
 
-Extends the upstream skill's reference-role separation and edit-scope guidance. See [capabilities and input limits](capabilities.md) for quotas. Source: official guide section 3.1 and FAQ.
+Use these label examples for the 4.0 web guide's Omni workflow. For Flash, confirm support for the specific reference combination. For 4.5 Preview, use [opening and ending frames](shots-and-keyframes.md) instead. See [capabilities and input limits](capabilities.md) for quotas and footage eligibility.
 
 ## Assign each asset a role
 

@@ -1,16 +1,22 @@
 # Shots and Keyframes
 
-Retains the upstream skill's timing and continuity checks, supplemented by official guide sections 2.1 and 3.2. See [sources](sources.md) for conflicting examples in the guide.
+See [sources](sources.md) for the plugin's motion guidance and the separate Kling 4.0 web guide.
 
-## Mode and timing
+## 4.5 Preview opening and ending
+
+For a first image, begin in its exact composition and describe what moves first. For a pair, identify the change between the two states, show what causes it and let the motion settle into the supplied ending. Keep the path physically plausible. Use a timed beat for an intermediate action, with no claim that it binds an image. For a lone ending, offer to add a real opening image or use 4.0 Keyframes. Never reverse the endpoint to fill the first slot.
+
+For a continuous shot, describe one camera path and its final framing. When hands move an object, keep the grip, path and landing visible. Match the outgoing grip, position and support at a cut and continue the motion without repeating it. See the [paired-frame example](examples.md).
+
+## 4.0 web entry selection
 
 Omni Reference combines assets to guide appearance, style, action, and camera movement. Section 2.1 says keyframe-to-video is also available through Omni, but the guide documents the first-, last-, and middle-frame prompt formats only under the Keyframes entry (3.2). It describes that entry as keeping the familiar first-frame and first-and-last-frame Image-to-Video workflow with pixel-level keyframe consistency, and as controlling where key moments fall on the timeline. The two entries cannot be combined in one task. Distinguish a reference for a desired look from a required visual state at a specified time.
 
 If a request combines exact intermediate frames with video-motion references, do not claim both entries' upload controls can be combined. Check the actual interface or propose a suitable alternative: describe the motion in words for Keyframes, accept less precise timing in Omni, or split the work into separate tasks. Do not silently discard an important requirement.
 
-## Multiple shots
+## Multiple shots across versions
 
-Define each shot's start/end time, framing, action, camera behavior, and transition. Cover the total duration without accidental gaps or overlaps. Carry identity, product geometry, props, screen direction, eyelines, space, and lighting across cuts.
+Use a cut when time, place, scale or the information shown changes. Give each shot one job, its start and end times, framing, action, camera behavior and transition. Cover the total duration without gaps or overlaps. Keep the shots in one prompt unless separate clips are requested. Carry identity, product geometry, props, screen direction, eyelines, space and lighting across cuts.
 
 Keep continuous takes continuous. State the moment of a cut into a new viewpoint. Subject movement, camera reframing, and editing are distinct instructions. Compress long production processes with explicit editorial time jumps when appropriate instead of implying the entire real process physically occurs in a few seconds.
 
@@ -24,7 +30,7 @@ A small coffee stand in the morning. The same blue ceramic cup and wooden counte
 Audio: beans tapping wood, coffee pouring, and a distant bird. No background music or subtitles.
 ~~~
 
-## Image states and transitions
+## 4.0 web Keyframes formats
 
 The Keyframes entry supports first frames, last frames, start-and-last frames, and middle frames at any timeline position: set the required moments as keyframes, then describe the actions and transitions between them. Connect each actual supplied image to a time and role once the mapping is confirmed. First, last, and middle images are required states rather than mood boards. If an image is missing, identify it as an asset to prepare, not an existing upload. The guide's formats:
 

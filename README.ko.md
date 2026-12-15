@@ -19,7 +19,7 @@
 | 영상 프롬프트 | [sd25-pe](sd25-pe/SKILL.md) | Seedance 2.5의 장면·참조·프리비즈·편집·연장 프롬프트 |
 | 영상 프롬프트 | [h3-prompt-writing](h3-prompt-writing/SKILL.md) | MiniMax H3의 텍스트·키프레임·전체 참조 모드와 전용 필드·태그 |
 | 영상 프롬프트 | [happywan-pe-en](happywan-pe-en/SKILL.md) | HappyWan(Wan 4.0) 공식 스킬. T2V·다중 참조·키프레임·그리드·화이트박스·오디오 구동·편집·연장·사이 채우기·리믹스 프롬프트 |
-| 영상 프롬프트 | [kling-4-prompting](kling-4-prompting/SKILL.md) | Kling 4.0·Flash 모드 선택, 참조·키프레임·대사·자막·기존 영상 편집 프롬프트와 문제 수정 |
+| 영상 프롬프트 | [kling-4-prompting](kling-4-prompting/SKILL.md) | Kling 4.5 Preview·4.0·4.0 Flash 모델 선택, 텍스트·첫/끝 프레임·참조·키프레임·대사·자막·기존 영상 편집 프롬프트와 문제 수정 |
 | 영상 프롬프트 | [veo3-prompt-writing](veo3-prompt-writing/SKILL.md) | Google Veo 3.1의 텍스트·이미지·첫/끝 프레임·피사체 참조·연장 프롬프트, 대사·음향·타임스탬프 연출과 문제 수정 |
 | **정지 이미지** | [gpt-image-prompt](gpt-image-prompt/SKILL.md) | ChatGPT 웹·Codex용 이미지 생성·편집 프롬프트와 GPT Image 2.6 API 설정. 제품 시트·배경·키프레임 준비 |
 

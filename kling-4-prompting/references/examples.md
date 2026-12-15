@@ -2,6 +2,32 @@
 
 Adapted from the upstream skill's concise scene, dialogue, and troubleshooting examples. All prompt direction is English, including when the user briefs in another language. Non-English quoted dialogue and exact visual copy are intentional content exceptions. These are teaching prompts, not generated or benchmarked Kling results. Asset IDs are illustrative unless a real mapping has been confirmed.
 
+## 4.5 Preview with paired frames — 12 seconds
+
+The opening shows a folded desk lamp. The ending shows the same lamp upright and lit. Both images show the same desk from the same angle, without hands. Assign the folded view to the first frame and the lit view to the last frame in the interface.
+
+~~~text
+Start in the supplied opening composition. Keep the camera locked and the lamp base planted on the desk throughout one continuous take.
+0–3 seconds: A hand enters from the right and grips the rim of the folded shade.
+3–8 seconds: The hand raises the shade in a smooth arc. The two hinged arms unfold, bringing the shade to its final height and angle.
+8–12 seconds: The hand releases the shade, taps the switch on the base and leaves to the right. A warm pool of light settles across the desk. Hold the supplied ending composition.
+~~~
+
+If the second image is a separate product design reference, this pair no longer describes the brief. Consider 4.0 Omni for that role.
+
+## 4.5 Preview from text — 40 seconds
+
+The brief requests a vertical short with a Korean closing line. Keep the 9:16 setting outside the prompt. The cuts belong to a single video.
+
+~~~text
+0–6 seconds: A close view of a potter's thumb pressing a shallow notch into the rim of a spinning clay cup. The wheel slows to a stop.
+6–18 seconds: Cut wider. The potter slides a wire under the cup and lifts it onto a wooden board. Follow the cup sideways until it rests beside the window.
+18–30 seconds: Cut forward in time to the same window. The finished cup now has a pale blue glaze. Push in slowly as the potter pours tea, keeping the notch visible on the near rim.
+30–40 seconds: Cut to a steady medium view. The potter turns the cup toward her guest, smiles and says quietly in Korean, "이제 네 거야." The guest takes it with both hands. Hold on the empty board as the cup leaves the frame.
+~~~
+
+If the 40-second brief also requires an uploaded voice, explain that 4.5 cannot take it and 4.0 cannot cover 40 seconds in one clip. Offer text-directed speech for the full sequence or a revised 4.0 plan with the voice reference and shorter clips.
+
 ## Animate a photo — 5 seconds
 
 Brief: the person in a bus-stop photo notices someone approaching; keep the camera fixed.
