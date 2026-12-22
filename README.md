@@ -146,7 +146,7 @@ Each model skill's `references/sources.md` separates vendor material from this l
 
 Licensed under the [Apache License 2.0](LICENSE), except for `happywan-pe-en/SKILL.md`. Vendor guides and third-party material cited in `references/sources.md` remain under their own terms.
 
-`happywan-pe-en` is Alibaba's official HappyWan prompt-engineering skill, published at [happywan.cn](https://www.happywan.cn/) and included unmodified. It is not covered by this repository's Apache-2.0 license; rights remain with Alibaba, and its use is subject to HappyWan's terms. See its [NOTICE](happywan-pe-en/NOTICE).
+`happywan-pe-en` is Alibaba's official HappyWan prompt-engineering skill, published at [happywan.cn](https://www.happywan.cn/) and included with one change: its automatic update step is removed. It is not covered by this repository's Apache-2.0 license; rights remain with Alibaba, and its use is subject to HappyWan's terms. See its [NOTICE](happywan-pe-en/NOTICE).
 
 `kling-4-prompting` is adapted from [aedev-tools/kling-4-prompting-skill](https://github.com/aedev-tools/kling-4-prompting-skill). It is distributed here under Apache-2.0, with a license copy in the skill folder for independent distribution; the upstream MIT copyright and permission notice is retained in its [NOTICE](kling-4-prompting/NOTICE). [Source notes](kling-4-prompting/references/sources.md) record the pinned revision and adaptations.
 

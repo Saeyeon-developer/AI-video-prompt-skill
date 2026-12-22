@@ -7,9 +7,13 @@ edition). It is not original work of this repository.
   Source:    https://www.happywan.cn/.well-known/agent-skills/happywan-pe-en/SKILL.md
   Install:   npx skills add https://www.happywan.cn/
 
-SKILL.md is included unmodified so that it can be compared with, or replaced
-by, the official release. A Chinese edition (happywan-pe) is published at the
-same location.
+SKILL.md is included with one modification, made on 2026-12-22: the section
+"Check for updates before first use", which told the agent to run
+"npx --yes skills@latest update happywan-pe-en -y" once per session, was
+removed so that the skill never updates itself without review. Everything else
+matches the official release that was imported. To update, compare this file
+with the official release by hand and remove that section again. A Chinese
+edition (happywan-pe) is published at the same location.
 
 License: SKILL.md is NOT covered by this repository's Apache License 2.0. All
 rights in it remain with Alibaba, and its use is subject to HappyWan's terms.

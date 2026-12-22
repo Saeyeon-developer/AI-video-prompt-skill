@@ -116,7 +116,7 @@ python video-ad-analyzer/scripts/transcribe_video.py --help
 
 각 모델 스킬의 `references/sources.md`는 참고 자료와 자체 작성 지침을 구분합니다. 알리바바의 공식 HappyWan 스킬인 `happywan-pe-en`을 제외하면 공급사의 공식 배포판이 아니며, 어느 스킬도 생성 품질을 보증하지 않습니다. 이 저장소는 `happywan-pe-en/SKILL.md`를 제외하고 [Apache License 2.0](LICENSE)을 따르며, `references/sources.md`에 인용된 공급사 가이드와 외부 자료는 각자의 조건을 따릅니다.
 
-`happywan-pe-en`은 [happywan.cn](https://www.happywan.cn/)에 공개된 알리바바(Alibaba)의 공식 HappyWan 프롬프트 스킬을 수정 없이 포함한 것입니다. 이 저장소의 Apache-2.0 라이선스가 적용되지 않으며, 권리는 알리바바에 있고 HappyWan 이용 조건을 따릅니다. 자세한 내용은 [NOTICE](happywan-pe-en/NOTICE)를 참고합니다.
+`happywan-pe-en`은 [happywan.cn](https://www.happywan.cn/)에 공개된 알리바바(Alibaba)의 공식 HappyWan 프롬프트 스킬에서 자동 업데이트 지시만 제거하고 포함한 것입니다. 이 저장소의 Apache-2.0 라이선스가 적용되지 않으며, 권리는 알리바바에 있고 HappyWan 이용 조건을 따릅니다. 자세한 내용은 [NOTICE](happywan-pe-en/NOTICE)를 참고합니다.
 
 `kling-4-prompting`은 [aedev-tools/kling-4-prompting-skill](https://github.com/aedev-tools/kling-4-prompting-skill)을 바탕으로 하며 이 저장소에서는 Apache-2.0으로 배포합니다. 독립 배포를 위해 스킬 폴더에 라이선스 사본을 두고, 원본의 MIT 저작권·허가 고지는 [NOTICE](kling-4-prompting/NOTICE)에 보존합니다. [출처 문서](kling-4-prompting/references/sources.md)에 원본 리비전과 변경 범위를 기록했으며, 독립 사용 시에도 라이선스·고지와 보조 파일을 함께 유지합니다.
 

@@ -9,16 +9,6 @@ Turn a creative brief, draft prompt, and reference media into **one prompt ready
 
 **For whitebox-to-video requests, preserve the draft wherever possible.** Keep the specified actions, camera work, appearance, and sound. If the whitebox supplies only action and camera motion, write “Follow the action and camera movement in @Video1.” Use the sources the user assigned to the setting, props, wardrobe, and sound. Include details from the whitebox only when the user wants to use them. Develop any area the user has left open.
 
-## Check for updates before first use
-
-If you installed this edition with the `skills` CLI, check for updates once per session on first use. Run the command in the project where the skill was installed. For a global installation, add `-g`.
-
-```bash
-npx --yes skills@latest update happywan-pe-en -y
-```
-
-If an update is available, reread the installed `SKILL.md` before continuing. Use the current version when working from a manually supplied file or a repository checkout, when you cannot run the command, or when the update fails.
-
 ## When to use this skill
 
 Use this skill when the user asks for a prompt for HappyWan or when the project already uses HappyWan. Load `happywan-pe-en` in an assistant that supports Skills, or give the assistant this file along with the brief, draft prompt, or references.
