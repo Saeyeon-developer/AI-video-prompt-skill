@@ -1,6 +1,6 @@
 ---
 name: ai-video-production
-description: Route AI video production work to the right skill for ad analysis and dialogue-led recreation, Blender previs, Seedance 2.5, MiniMax H3, HappyWan (Wan 4.0), Kling 4.5 Preview, Kling 4.0 and 4.0 Flash, Google Veo 3.1, GPT Image stills, or local video metadata cleanup. Use for multi-stage production, reference planning, or choosing among these skills. Go directly to the named skill for a simple specific request.
+description: Route AI video production work to the right skill for Seedance 2.5, MiniMax H3, HappyWan (Wan 4.0), Kling 4.5 Preview, Kling 4.0 and 4.0 Flash, Google Veo 3.1, GPT Image stills, or local video metadata cleanup. Use for multi-stage production, reference planning, or choosing among these skills. Go directly to the named skill for a simple specific request.
 license: Apache-2.0
 ---
 
@@ -10,15 +10,15 @@ Identify the requested deliverable and current stage, then use the smallest rele
 
 ## Select by task and output medium
 
-1. **Ad reference analysis or dialogue-led recreation:** Use `video-ad-analyzer` for cuts, action, speech evidence and the relationships that drive the screen. Deliver analysis alone when requested. For a new script/product, create a separate semantic plan and pass it to the selected model writer; Seedance 2.5 uses `sd25-pe`. Original timestamps remain evidence, not fixed timing for rewritten dialogue.
-2. **Previs or motion control:** Use the catalog's Blender workflow for reference analysis, primitive blocking, camera/action control, render review, and comparison with generated video. If the request is analysis-only, deliver the analysis without assuming scene creation is authorized.
+1. **Reference analysis or adaptation:** No separate skill is needed. Observe the supplied video, frames and audio directly with the host's own capabilities and record cuts, action, speech and the relationships that drive the screen. Report anything you could not see or hear as unverified. Deliver analysis alone when requested. For a new script or product, create a separate semantic plan and pass it to the selected model writer. Original timestamps remain evidence, not fixed timing for rewritten dialogue.
+2. **Previs or motion control:** Treat a supplied previs clip as a motion, camera or timing reference and pass its role to the selected model writer. This library has no scene-building skill; build or revise a previs only when the user asks and the host has a suitable tool such as Blender.
 3. **Video prompt:** Use the explicitly selected video model's writer. Keep its reference identifiers, field order and output format. A shared brief can feed several requested model writers, but their final prompts remain separate.
 4. **Still-image assets:** Use the image writer only when the user needs an image prompt or image work, such as a product sheet, background, keyframe or edit. A still image for a video project is still an image deliverable. Image-to-video prompting goes to the selected video model writer.
 5. **Generation or submission:** Prompt skills supply instructions, not a generation service. Use a separate available execution capability only when the user's request includes that action. Preserve an established manual-submission workflow.
 6. **Feedback:** Compare the reference, actual submitted inputs and result. Distinguish geometry/contact, motion/timing, identity/surfaces and appearance. Route a confirmed cause to the affected previs, image asset or prompt, then verify the changed part.
 7. **Metadata cleanup:** Use `video-scrub` when requested to inspect or remove identifying metadata from a local MP4/MOV. This is an independent file-processing stage, not a model prompt or shot analysis. Preserve the original and follow the skill's codec/HDR/caption and verification limits. Do not add cleanup automatically to every production task.
 
-Use the user's model choice and prior decisions. If no model has been chosen, continue independent reference analysis, asset planning or previs work. Ask for a model only when a model-specific deliverable depends on that choice; do not silently choose one or force every project through Blender.
+Use the user's model choice and prior decisions. If no model has been chosen, continue independent reference analysis, asset planning or previs work. Ask for a model only when a model-specific deliverable depends on that choice; do not silently choose one or require a previs for every project.
 
 Every final copyable prompt, for video or still images, is written in English regardless of the user's language or a requested prompt language. Spoken dialogue, lyrics and in-scene or rendered text are the exception: they stay in the language in which they must be heard or seen (supplied wording verbatim, newly drafted lines in the intended language), never translated into English because the prompt is English. Explanations, analysis and handoff notes may follow the user's language.
 
@@ -34,7 +34,6 @@ Keep output settings and platform attachment mapping outside the copyable prompt
 
 - The catalog lists the active skills included in the distribution.
 - Read references progressively. Resolve their paths from the containing document and keep each skill's supporting files together. Source notes provide attribution; they are not additional runtime dependencies.
-- For speech analysis, reuse a prepared shared or project-specific WhisperX runtime through `video-ad-analyzer`'s speech guide. Keep runtime/cache paths separate from the current project's inputs and results; choosing this stage does not require reinstalling an available environment.
 - Do not create images, render Blender scenes, run paid generations or publish content solely because a later production stage may need them.
 - This router uses the catalog's sibling skills when present. If copied alone, locate the named installed skill through the host's available skill list; if missing, report the missing capability rather than inventing its model syntax. A generic draft may still be delivered when useful and clearly labeled.
 - Keep observed results, hypotheses and pending validation separate. An untested prompt or previs is not a successful model test.
