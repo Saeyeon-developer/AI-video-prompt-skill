@@ -1,5 +1,8 @@
 # AI 영상 제작 통합 스킬 공간
 
+> [!IMPORTANT]
+> 이제 바이트댄스(seed 모델), 알리바바(Wan 모델) 등등의 대형 기업들이 제공하는 모델은 출시와 함께 프롬프트 작성 스킬을 공식적으로 제공해주고 있습니다. 앞으로는 새로운 모델이 출시될 때마다 공식으로 제공되는 스킬을 사용하시길 권장합니다.
+
 > [English README](README.md) is the maintained version. This Korean guide may lag behind it.
 
 **GPT Image 2.6 업데이트.** [정지 이미지 스킬](gpt-image-prompt/SKILL.md)에 GPT Image 2.6 프롬프트 가이드를 반영했습니다. Flare와 Sunburst는 OpenAI API에서 지정할 수 있습니다.

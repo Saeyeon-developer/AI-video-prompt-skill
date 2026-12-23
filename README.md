@@ -1,5 +1,8 @@
 # AI Video Production Skills
 
+> [!IMPORTANT]
+> Major companies such as ByteDance (Seed models) and Alibaba (Wan models) now release official prompt-writing skills alongside their models. Going forward, we recommend using the official skill whenever a new model launches.
+
 [한국어](README.ko.md)
 
 **GPT Image 2.6 update.** The [still-image skill](gpt-image-prompt/SKILL.md) follows the GPT Image 2.6 prompting guide. Flare and Sunburst are selectable through the OpenAI API.
